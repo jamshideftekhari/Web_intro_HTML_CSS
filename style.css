@@ -1,0 +1,391 @@
+/*
+  =============================================================
+  Introduction to CSS (Cascading Style Sheets)
+  =============================================================
+
+  CSS controls the APPEARANCE of HTML elements — colors, fonts,
+  spacing, layout, and more.
+
+  Key concepts:
+
+  1. SELECTORS — target which HTML element(s) to style:
+       *            -> all elements (universal selector)
+       body         -> the <body> tag (element/tag selector)
+       .hero        -> any element with class="hero" (class selector)
+       #about       -> the element with id="about" (id selector)
+       nav ul a     -> <a> inside <ul> inside <nav> (descendant selector)
+       .btn:hover   -> .btn when mouse hovers over it (pseudo-class)
+
+  2. PROPERTIES — what you want to change:
+       color, background, font-size, padding, margin, display, etc.
+
+  3. VALUES — how you want to change it:
+       color: red;  font-size: 16px;  display: flex;
+
+  4. SYNTAX:
+       selector {
+         property: value;
+         property: value;
+       }
+
+  5. UNITS:
+       px   = pixels (fixed size)
+       rem  = relative to root font size (usually 16px)
+              1rem = 16px, 1.5rem = 24px
+       %    = percentage of parent element
+       vw/vh = percentage of viewport width/height
+
+  6. COLORS:
+       Named:  red, blue, white
+       Hex:    #ff0000 (red), #333 (dark gray)
+       RGB:    rgb(255, 0, 0)
+       RGBA:   rgba(0, 0, 0, 0.5)  — the 4th value is opacity
+
+  7. THE BOX MODEL — every element is a rectangular box:
+       ┌─────────────── margin (space OUTSIDE the border) ──────┐
+       │  ┌──────────── border ──────────────────────────────┐  │
+       │  │  ┌──────── padding (space INSIDE the border) ──┐ │  │
+       │  │  │                                              │ │  │
+       │  │  │            content (text, images)            │ │  │
+       │  │  │                                              │ │  │
+       │  │  └──────────────────────────────────────────────┘ │  │
+       │  └───────────────────────────────────────────────────┘  │
+       └─────────────────────────────────────────────────────────┘
+
+  =============================================================
+*/
+
+
+/* =============================================================
+   RESET
+   =============================================================
+   By default, browsers add their own margin and padding to
+   elements. This "reset" removes them so we start from a
+   clean, consistent base.
+
+   box-sizing: border-box  means padding and border are INCLUDED
+   in the element's width/height — much easier to work with.
+   ============================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =============================================================
+   BODY — base styles for the entire page
+   =============================================================
+   font-family : the font to use. Lists fallbacks separated by commas.
+                  Browser tries the first, then the next if unavailable.
+   line-height : space between lines of text (1.6 = 160% of font size)
+   color       : default text color for the whole page
+   ============================================================= */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+
+/* =============================================================
+   NAVIGATION BAR
+   =============================================================
+   display: flex  -> turns the nav into a FLEXBOX container.
+     Flexbox is a layout system that arranges child elements
+     in a row (default) or column.
+
+   justify-content: space-between -> pushes items to opposite ends
+     (logo on the left, links on the right)
+
+   align-items: center -> vertically centers items in the row
+
+   padding: 1rem 2rem -> shorthand: 1rem top/bottom, 2rem left/right
+   ============================================================= */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1a1a2e;          /* dark blue background */
+}
+
+/* Selecting ".logo" class INSIDE <nav> */
+nav .logo {
+  color: #e94560;               /* red/pink color */
+  font-size: 1.4rem;
+  font-weight: 700;             /* bold (100=thin, 400=normal, 700=bold) */
+  text-decoration: none;        /* removes the underline from links */
+}
+
+/*
+   nav ul  -> targets the <ul> inside <nav>
+   list-style: none -> removes the bullet points
+   gap: 1.5rem     -> space between each flex item
+*/
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+/* nav ul a  -> targets all <a> links inside <ul> inside <nav> */
+nav ul a {
+  color: #eee;
+  text-decoration: none;
+}
+
+/*
+   PSEUDO-CLASS :hover
+   Applies styles only when the user's mouse hovers over the element.
+   Other useful pseudo-classes: :active, :focus, :visited
+*/
+nav ul a:hover {
+  color: #e94560;
+}
+
+
+/* =============================================================
+   HERO SECTION — the large banner at the top
+   =============================================================
+   text-align: center -> centers all inline/text content
+
+   padding: 6rem 2rem -> lots of vertical space to make it tall
+
+   background: linear-gradient(...)
+     Creates a color gradient:
+     135deg = angle direction
+     #0f3460, #16213e = start and end colors
+   ============================================================= */
+.hero {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: linear-gradient(135deg, #0f3460, #16213e);
+  color: #fff;
+}
+
+/* .hero h1  -> targets <h1> inside an element with class="hero" */
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;        /* space below the heading */
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+  color: #ccc;                  /* light gray for subtitle text */
+}
+
+
+/* =============================================================
+   BUTTON (.btn class)
+   =============================================================
+   This class is reused on both the <a> link and the <button>.
+   That's the power of classes — write once, use anywhere.
+
+   display: inline-block -> allows setting width/padding on an
+     inline element like <a>
+
+   border-radius: 4px -> rounds the corners
+
+   cursor: pointer -> shows a hand icon when hovering
+   ============================================================= */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.8rem;
+  background: #e94560;
+  color: #fff;
+  border: none;                 /* removes default button border */
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Darken the button on hover for a visual feedback effect */
+.btn:hover {
+  background: #c73650;
+}
+
+
+/* =============================================================
+   CONTENT SECTIONS (About, Features, Contact)
+   =============================================================
+   Grouping selectors with commas:
+     .about, .features, .contact { }
+   applies the same styles to ALL three classes.
+
+   max-width: 900px   -> content won't stretch wider than 900px
+   margin: 0 auto     -> "auto" left/right margin = horizontally centered
+   ============================================================= */
+.about,
+.features,
+.contact {
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Section headings */
+.about h2,
+.features h2,
+.contact h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.about p {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #555;
+}
+
+
+/* =============================================================
+   CARD GRID — using Flexbox to create a row of cards
+   =============================================================
+   display: flex     -> arrange children in a row
+   flex-wrap: wrap   -> if cards don't fit in one row, wrap to next line
+   gap: 1.5rem      -> space between cards
+   justify-content: center -> center cards in the row
+   ============================================================= */
+.card-grid {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/*
+   flex: 1 1 240px  -> shorthand for three flex properties:
+     flex-grow: 1   -> card can grow to fill available space
+     flex-shrink: 1 -> card can shrink if needed
+     flex-basis: 240px -> starting width of 240px
+
+   box-shadow: x-offset  y-offset  blur  color
+     Creates a subtle shadow under the card
+     rgba(0, 0, 0, 0.1) = black at 10% opacity
+*/
+.card {
+  flex: 1 1 240px;
+  max-width: 280px;
+  background: #f8f9fa;         /* very light gray */
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  color: #0f3460;
+}
+
+
+/* =============================================================
+   CONTACT FORM
+   =============================================================
+   flex-direction: column -> stacks items vertically
+     (default is "row" = horizontal)
+
+   gap: 0.6rem -> space between each form field
+   ============================================================= */
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* font-weight: 600  -> semi-bold labels */
+.contact label {
+  font-weight: 600;
+}
+
+/*
+   Styling BOTH <input> and <textarea> at once
+   by separating selectors with a comma
+*/
+.contact input,
+.contact textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;      /* light gray border */
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* align-self: flex-start -> button stays on the left instead of stretching */
+.contact .btn {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
+
+/* =============================================================
+   FORM OUTPUT — displays submitted data
+   ============================================================= */
+#formOutput {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: #e8f5e9;         /* light green background */
+  border-left: 4px solid #4caf50; /* green accent bar on the left */
+  border-radius: 4px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Hide the output box when it's empty (no content yet) */
+#formOutput:empty {
+  display: none;
+}
+
+#formOutput h3 {
+  margin-bottom: 0.5rem;
+  color: #2e7d32;
+}
+
+
+/* =============================================================
+   FOOTER
+   ============================================================= */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: #1a1a2e;
+  color: #aaa;
+  margin-top: 2rem;
+}
+
+
+/* =============================================================
+   RESPONSIVE DESIGN — Media Queries
+   =============================================================
+   @media lets you apply styles ONLY when conditions are met.
+
+   @media (max-width: 600px) means:
+     "Apply these styles when the screen is 600px wide or less"
+
+   This is how we make websites look good on phones and tablets.
+
+   Common breakpoints:
+     max-width: 600px  -> phones
+     max-width: 768px  -> tablets
+     max-width: 1024px -> small laptops
+   ============================================================= */
+@media (max-width: 600px) {
+
+  /* Smaller heading on small screens */
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Stack cards vertically on small screens */
+  .card-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}

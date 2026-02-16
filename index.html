@@ -1,0 +1,286 @@
+<!--
+  =============================================================
+  Introduction to HTML (HyperText Markup Language)
+  =============================================================
+
+  HTML is the standard language for creating web pages.
+  It describes the STRUCTURE and CONTENT of a web page
+  using "tags" (also called "elements").
+
+  Key concepts:
+    - Tags are written with angle brackets: <tagname>content</tagname>
+    - Most tags come in pairs: an opening tag and a closing tag
+    - The closing tag has a forward slash: </tagname>
+    - Some tags are self-closing: <img>, <input>, <br>, <hr>
+    - Tags can have "attributes" that provide extra info:
+        <a href="https://example.com">Click me</a>
+        Here "href" is an attribute with a URL value.
+
+  Every HTML page follows this basic skeleton:
+    <!DOCTYPE html>    -> Tells the browser this is HTML5
+    <html>             -> Root element of the page
+      <head>           -> Metadata (title, styles, scripts)
+      <body>           -> Visible content of the page
+    </html>
+  =============================================================
+-->
+
+<!-- DOCTYPE tells the browser we are using HTML5 -->
+<!DOCTYPE html>
+
+<!-- <html> is the root element. "lang" attribute sets the page language -->
+<html lang="en">
+
+<!-- ============================================================
+     HEAD SECTION
+     The <head> contains metadata — information ABOUT the page
+     that is NOT displayed on screen.
+     ============================================================ -->
+<head>
+
+  <!-- Character encoding: UTF-8 supports most world languages -->
+  <meta charset="UTF-8">
+
+  <!--
+    Viewport meta tag: essential for responsive (mobile-friendly) design.
+    "width=device-width" = page width matches screen width
+    "initial-scale=1.0"  = no zoom on load
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- <title> appears in the browser tab -->
+  <title>HTML & CSS Demo</title>
+
+  <!--
+    <link> connects an external CSS file to this HTML page.
+    "rel" = relationship (stylesheet)
+    "href" = path to the CSS file
+  -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<!-- ============================================================
+     BODY SECTION
+     The <body> contains everything VISIBLE on the web page.
+     ============================================================ -->
+<body>
+
+  <!-- ==========================================================
+       1. HEADER & NAVIGATION
+       ==========================================================
+       <header>  = top area of the page (logo, navigation, etc.)
+       <nav>     = navigation links
+       <ul>      = unordered list (bullet list)
+       <li>      = list item
+       <a>       = anchor (hyperlink)
+                   href="#about" links to the element with id="about"
+       ========================================================== -->
+  <header>
+    <nav>
+      <a href="#" class="logo">MyDemo</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==========================================================
+       2. HERO SECTION
+       ==========================================================
+       A "hero" is a large banner at the top of a page.
+       <section> = a thematic grouping of content
+       <h1>      = main heading (use only ONE per page)
+       <p>       = paragraph
+       <a>       = link styled as a button using class="btn"
+
+       Note: "class" is an attribute that lets CSS target
+       this element for styling. One class can be reused
+       on many elements.
+       ========================================================== -->
+  <section class="hero">
+    <h1>Welcome to HTML & CSS</h1>
+    <p>A simple demo showing the basics of web development.</p>
+    <a href="#features" class="btn">Get Started</a>
+  </section>
+
+  <!-- ==========================================================
+       3. ABOUT SECTION
+       ==========================================================
+       "id" is a UNIQUE identifier for an element.
+       - Each id must appear only once on the page.
+       - Used for in-page links (href="#about") and CSS targeting.
+
+       "class" can be reused on multiple elements.
+       - Used mainly for CSS styling.
+       ========================================================== -->
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>
+      HTML provides the structure of a web page, while CSS controls
+      how it looks. Together they form the foundation of every website.
+    </p>
+  </section>
+
+  <!-- ==========================================================
+       4. FEATURES SECTION (with Cards)
+       ==========================================================
+       <div> = a generic container with no special meaning.
+              Used to group elements for layout/styling purposes.
+
+       Heading hierarchy:
+         <h1> = most important (page title)
+         <h2> = section title
+         <h3> = sub-section title
+         ... down to <h6>
+       Always use headings in order — don't skip levels.
+       ========================================================== -->
+  <section id="features" class="features">
+    <h2>Features</h2>
+    <div class="card-grid">
+
+      <div class="card">
+        <h3>Semantic HTML</h3>
+        <p>Use meaningful tags like header, nav, section, and footer.</p>
+      </div>
+
+      <div class="card">
+        <h3>Flexbox Layout</h3>
+        <p>Easily align and distribute space among items in a container.</p>
+      </div>
+
+      <div class="card">
+        <h3>Responsive Design</h3>
+        <p>Make pages look great on screens of all sizes.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       5. CONTACT SECTION (with a Form)
+       ==========================================================
+       <form>     = a container for user input elements
+       <label>    = describes an input field
+                    "for" attribute must match the input's "id"
+       <input>    = single-line text field (self-closing tag)
+                    "type" can be: text, email, password, number, etc.
+                    "placeholder" shows hint text inside the field
+       <textarea> = multi-line text field
+                    "rows" sets the visible height
+       <button>   = clickable button
+                    "type=submit" sends the form data
+       ========================================================== -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <form id="contactForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" placeholder="Say hello..."></textarea>
+
+      <button type="submit" class="btn">Send</button>
+    </form>
+
+    <!-- This <div> will display the submitted data -->
+    <div id="formOutput"></div>
+  </section>
+
+  <!-- ==========================================================
+       6. FOOTER
+       ==========================================================
+       <footer> = bottom area of the page.
+       Typically holds copyright info, links, or credits.
+       ========================================================== -->
+  <footer>
+    <p>HTML & CSS Demo</p>
+  </footer>
+
+  <!-- ==========================================================
+       7. JAVASCRIPT
+       ==========================================================
+       JavaScript adds INTERACTIVITY to web pages.
+       While HTML = structure and CSS = appearance,
+       JavaScript = behavior (what happens when users click,
+       type, scroll, submit forms, etc.)
+
+       We place the <script> tag at the bottom of <body> so
+       the HTML elements load BEFORE the script runs.
+       (Otherwise the script can't find the elements yet.)
+
+       Key concepts used below:
+
+       document.getElementById("id")
+         -> Finds an HTML element by its id attribute.
+
+       element.addEventListener("event", function)
+         -> Listens for an event (click, submit, keypress, etc.)
+            and runs a function when it happens.
+
+       event.preventDefault()
+         -> Stops the browser's default behavior.
+            For forms, the default is to reload the page —
+            we prevent that so we can handle the data ourselves.
+
+       element.value
+         -> Gets the current text typed into an <input> or <textarea>.
+
+       element.innerHTML
+         -> Sets the HTML content inside an element.
+            Use element.textContent for plain text (safer).
+
+       Template literals: `Hello ${variable}`
+         -> A modern way to build strings in JavaScript.
+            Use backticks (`) instead of quotes.
+            ${...} inserts a variable's value into the string.
+       ========================================================== -->
+  <script>
+
+    // Step 1: Get a reference to the form element by its id
+    const form = document.getElementById("contactForm");
+
+    // Step 2: Get references to each input field
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
+
+    // Step 3: Get a reference to the output area
+    const output = document.getElementById("formOutput");
+
+    // Step 4: Listen for the form's "submit" event
+    form.addEventListener("submit", function (event) {
+
+      // Prevent the page from reloading (default form behavior)
+      event.preventDefault();
+
+      // Step 5: Retrieve the values from the input fields
+      const name = nameInput.value;
+      const email = emailInput.value;
+      const message = messageInput.value;
+
+      // Step 6: Display the retrieved data on the page
+      output.innerHTML = `
+        <h3>Form Data Received:</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Message:</strong> ${message}</p>
+      `;
+
+      // Step 7: Also log the data to the browser console
+      // (Open DevTools with F12 -> Console tab to see this)
+      console.log("Form submitted with the following data:");
+      console.log("Name:", name);
+      console.log("Email:", email);
+      console.log("Message:", message);
+    });
+
+  </script>
+
+</body>
+</html>
